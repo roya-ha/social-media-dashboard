@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <span class="logo">SocialPulse</span>
+        <nav>
+          <button type="button" class="nav-btn" data-view="posts">Posts</button>
+          <button type="button" class="nav-btn" data-view="users">Users</button>
+          <button type="button" class="nav-btn" data-view="todos">
+            Todo Tracker
+          </button>
+          <button type="button" class="nav-btn" data-view="favorites">
+            Favorites
+          </button>
+        </nav>
+        <div class="icons">
+          <button type="button" id="theme-toggle">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="loader" class="hidden">Loading...</div>
+      <div id="error-message" class="hidden"></div>
+      <section id="posts-view" class="view">
+        <div class="section-header">
+          <h1>Your Community</h1>
+          <p>Browse the latest posts and find what interests you.</p>
+        </div>
+        <div class="stats">
+          <div class="card">
+            <span id="stat-posts">0</span>
+            <p>Posts</p>
+          </div>
+          <div class="card">
+            <span id="stat-users">0</span>
+            <p>Users</p>
+          </div>
+          <div class="card">
+            <span id="stat-tasks">0</span>
+            <p>Tasks</p>
+          </div>
+        </div>
+        <div class="posts-feed">
+          <h2>Posts feed</h2>
+          <div class="filter-bar">
+            <label for="search-input">Search by title</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search posts by title..."
+            />
+            <label for="author-select">Filter by author</label>
+            <select id="author-select">
+              <option value="all">All Users</option>
+            </select>
+            <button type="button" id="clear-btn">Clear filters</button>
+          </div>
+        </div>
+        <p id="no-result" class="hidden">No Results Found</p>
+        <div id="posts-grid"></div>
+        <nav id="pagination"></nav>
+      </section>
+      <section id="details-view" class="view hidden">
+        <button type="button" id="back-btn">Back to posts</button>
+        <div class="section-header">
+          <h1>The full story</h1>
+          <p>Read the whole post and join the conversation below.</p>
+        </div>
+        <div id="post-detail"></div>
+        <h2>Comments</h2>
+        <div id="comments-list"></div>
+      </section>
+      <section id="users-view" class="view hidden">
+        <div class="section-header">
+          <h1>Meet the people</h1>
+          <p>Everyone who shares and connects on the platform.</p>
+        </div>
+        <div class="card">
+          <span id="stat-users">0</span>
+          <p>Users</p>
+        </div>
+        <div id="users-grid"></div>
+      </section>
+      <section id="profile-view" class="view hidden">
+        <button type="button" id="back-profile-btn">Back to users</button>
+        <div class="section-header">
+          <h1>Behind the posts</h1>
+          <p>Get to know the author and everything they have written</p>
+        </div>
+        <div id="profile-info"></div>
+        <h2>Posts by this user</h2>
+        <div id="profile-posts"></div>
+      </section>
+      <section id="todos-view" class="view hidden">
+        <div class="section-header">
+          <h1>Get things done</h1>
+          <p>Track what is finished and what is still waiting.</p>
+        </div>
+        <div class="stats">
+          <div class="card">
+            <span id="total-count">0</span>
+            <p>Total Tasks</p>
+          </div>
+          <div class="card">
+            <span id="complete-count">0</span>
+            <p>Completed Tasks</p>
+          </div>
+          <div class="card">
+            <span id="pending-count">0</span>
+            <p>Pending Tasks</p>
+          </div>
+        </div>
+        <div class="todo-filters">
+          <button type="button" class="filter-btn active" data-filter="all">
+            All Tasks
+          </button>
+          <button type="button" class="filter-btn" data-filter="completed">
+            Completed
+          </button>
+          <button type="button" class="filter-btn" data-filter="pending">
+            Pending
+          </button>
+        </div>
+        <ul id="todos-list"></ul>
+      </section>
+      <section id="favorites-view" class="view hidden">
+        <div class="section-header">
+          <h1>Your saved posted</h1>
+          <p>The posts you bookmarked, all in one place.</p>
+        </div>
+        <p id="no-favorites" class="hidden">
+          You have not saved any posts yet.
+        </p>
+        <div id="favorites-grid"></div>
+      </section>
+    </main>
+    <footer>
+      <p>SocialPulse &middot; Data from JSONPlaceholder</p>
+    </footer>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
