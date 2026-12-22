@@ -17,3 +17,19 @@ export function hideError() {
 export function clearContainer(element) {
   element.innerHTML = "";
 }
+
+export function getInitials(name) {
+  const words = name.split(" ");
+  const cleanWords = words.filter((word) => !word.endsWith("."));
+  const first = cleanWords[0];
+  const last = cleanWords[cleanWords.length - 1];
+  const firstLetter = first[0];
+  const lastLetter = last[0];
+  const letters = (firstLetter + lastLetter).toUpperCase();
+
+  if (cleanWords.length === 1) {
+    const letter = firstLetter.toUpperCase();
+    return letter;
+  }
+  return letters;
+}
