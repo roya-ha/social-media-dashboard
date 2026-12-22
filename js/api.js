@@ -24,3 +24,19 @@ export function getUsers() {
 export function getTodos() {
   return fetchData("/todos");
 }
+
+export function getUser(userId) {
+  return fetchData(`/users/${userId}`);
+}
+
+export function getPostsByUser(userId) {
+  return fetchData(`/posts?userId=${userId}`);
+}
+
+export function getPost(postId) {
+  return fetchData(`/posts/${postId}`);
+}
+
+export function getComments(postId) {
+  return fetchData(`/posts/${postId}/comments`);
+}
