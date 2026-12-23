@@ -50,3 +50,28 @@ function createPostCard(post, authorName) {
   card.append(image, meta, title, body, actions);
   return card;
 }
+
+function renderPosts(posts) {
+  const grid = document.querySelector("#posts-grid");
+  clearContainer(grid);
+
+  posts.forEach((post) => {
+    const author = allUsers.find((user) => user.id === post.userId);
+    grid.append(createPostCard(post, author.name));
+  });
+}
+
+export async function loadPosts() {
+  hideError();
+  toggleLoader(true);
+  try {
+    const [posts, users] = await Promise.all([getPosts(), getUsers()]);
+    allPosts = posts;
+    allUsers = users;
+    renderPosts(allPosts);
+  } catch (error) {
+    showError("Could not load posts. Please try again.");
+  } finally {
+    toggleLoader(false);
+  }
+}
