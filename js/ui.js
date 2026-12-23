@@ -33,3 +33,14 @@ export function getInitials(name) {
   }
   return letters;
 }
+
+export function createAvatar(name, isLarge) {
+  const avatar = document.createElement("span");
+  avatar.className = "avatar";
+  if (isLarge) {
+    avatar.classList.add("avatar-lg");
+  }
+  avatar.textContent = getInitials(name);
+  avatar.setAttribute("aria-hidden", "true");
+  return avatar;
+}
