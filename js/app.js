@@ -1,5 +1,6 @@
 import { loadPosts, initPostEvents } from "./posts.js";
 import { loadUsers, initUserEvents } from "./users.js";
+import { loadTodos, initTodoEvents } from "./todos.js";
 import { showView } from "./ui.js";
 
 document.querySelector("header nav").addEventListener("click", (event) => {
@@ -10,6 +11,8 @@ document.querySelector("header nav").addEventListener("click", (event) => {
 
 initPostEvents();
 initUserEvents();
+initTodoEvents();
 loadPosts();
 loadUsers();
+loadTodos();
 showView("posts");

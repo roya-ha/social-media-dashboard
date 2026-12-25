@@ -94,7 +94,6 @@ async function showUserProfile(userId) {
   hideError();
   toggleLoader(true);
   try {
-    // /users/:id and /posts?userId=:id are independent, so fetch together.
     const [user, posts] = await Promise.all([
       getUser(userId),
       getPostsByUser(userId),
@@ -112,7 +111,6 @@ async function showUserProfile(userId) {
 }
 
 export function initUserEvents() {
-  // One listener handles every "View Profile" button (event delegation).
   usersGrid.addEventListener("click", (event) => {
     const profileButton = event.target.closest("button[data-user-id]");
     if (profileButton) {
