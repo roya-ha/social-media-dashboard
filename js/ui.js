@@ -44,3 +44,12 @@ export function createAvatar(name, isLarge) {
   avatar.setAttribute("aria-hidden", "true");
   return avatar;
 }
+
+export function showView(viewName, tabName = viewName) {
+  document.querySelectorAll(".view").forEach((view) => {
+    view.classList.toggle("hidden", view.id !== `${viewName}-view`);
+  });
+  document.querySelectorAll(".nav-btn").forEach((button) => {
+    button.classList.toggle("active", button.dataset.view === tabName);
+  });
+}
