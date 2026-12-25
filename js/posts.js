@@ -34,7 +34,7 @@ function findAuthorName(userId) {
   return author ? author.name : "Unknown author";
 }
 
-function createPostCard(post, authorName) {
+export function createPostCard(post, authorName) {
   const card = document.createElement("article");
   card.className = "post-card";
 
@@ -239,19 +239,21 @@ export async function loadPosts() {
   }
 }
 
-export function initPostEvents() {
-  grid.addEventListener("click", (event) => {
-    const favButton = event.target.closest(".fav-btn");
-    if (favButton) {
-      toggleFavorite(favButton);
-      return;
-    }
+export function handlePostCardClick(event) {
+  const favButton = event.target.closest(".fav-btn");
+  if (favButton) {
+    toggleFavorite(favButton);
+    return;
+  }
 
-    const detailsButton = event.target.closest("button[data-id]");
-    if (detailsButton) {
-      showPostDetails(Number(detailsButton.dataset.id));
-    }
-  });
+  const detailsButton = event.target.closest("button[data.id]");
+  if (detailsButton) {
+    showPostDetails(Number(detailsButton.dataset.id));
+  }
+}
+
+export function initPostEvents() {
+  grid.addEventListener("click", handlePostCardClick);
 
   searchInput.addEventListener("input", applyFilters);
   authorSelect.addEventListener("change", applyFilters);
