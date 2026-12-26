@@ -23,7 +23,7 @@ socialPulse-dashboard/
 ├── index.html
 ├── README.md
 ├── css/
-│   ├── style.css
+│   └── style.css
 ├── js/
 │   ├── app.js        # entry point: navigation and startup
 │   ├── api.js        # all fetch requests
@@ -33,7 +33,7 @@ socialPulse-dashboard/
 │   ├── users.js      # users grid and profiles
 │   ├── todos.js      # todo list, counters, filters
 │   └── theme.js      # dark mode
-├── assets/
+└── assets/
    └── images/
        └── favicon.svg
 ```
