@@ -11,6 +11,9 @@ import {
 
 let allPosts = [];
 let allUsers = [];
+let currentPosts = [];
+let currentPage = 1;
+let visiblePages = 2;
 let favoriteIds = loadFromStorage("favoriteIds", []);
 
 const grid = document.querySelector("#posts-grid");
@@ -20,6 +23,9 @@ const clearButton = document.querySelector("#clear-btn");
 const noResult = document.querySelector("#no-result");
 const postDetail = document.querySelector("#post-detail");
 const commentsList = document.querySelector("#comments-list");
+const favoritesGrid = document.querySelector("#favorites-grid");
+const noFavorites = document.querySelector("#no-favorites");
+const postsPerPage = 10;
 
 function getPostImageUrl(postId) {
   return `https://picsum.photos/seed/post-${postId}/600/380`;
@@ -104,12 +110,107 @@ function createCommentCard(comment) {
   return card;
 }
 
-function renderPosts(posts) {
+function renderPosts(posts, page = 1) {
+  currentPosts = posts;
+  currentPage = page;
+
+  const start = (page - 1) * postsPerPage;
+  const pagePosts = posts.slice(start, start + postsPerPage);
+
   clearContainer(grid);
   noResult.classList.toggle("hidden", posts.length > 0);
 
-  posts.forEach((post) => {
+  pagePosts.forEach((post) => {
     grid.append(createPostCard(post, findAuthorName(post.userId)));
+  });
+
+  renderPagination();
+}
+
+function createPageButton(
+  label,
+  page,
+  { disabled = false, active = false, icon = "", ariaLabel = "" } = {},
+) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "page-btn";
+  button.dataset.page = page;
+  button.disabled = disabled;
+  button.classList.toggle("active", active);
+
+  if (icon) {
+    const arrow = document.createElement("i");
+    arrow.className = icon;
+    arrow.setAttribute("aria-hidden", "true");
+    button.append(arrow);
+    button.setAttribute("aria-label", ariaLabel);
+  } else {
+    button.textContent = label;
+  }
+
+  if (active) {
+    button.setAttribute("aria-current", "page");
+  }
+  return button;
+}
+
+function createEllipsis() {
+  const dots = document.createElement("span");
+  dots.className = "page-ellipsis";
+  dots.textContent = "...";
+  dots.setAttribute("aria-hidden", "true");
+  return dots;
+}
+
+function renderPagination() {
+  clearContainer(pagination);
+
+  const totalPages = Math.ceil(currentPosts.length / postsPerPage);
+  if (totalPages <= 1) return;
+
+  const windowSize = Math.min(visiblePages, totalPages);
+  const firstShown = Math.min(
+    Math.max(currentPage - 1, 1),
+    totalPages - windowSize + 1,
+  );
+  const lastShown = firstShown + windowSize - 1;
+
+  pagination.append(
+    createPageButton("", currentPage - 1, {
+      disabled: currentPage === 1,
+      icon: "fa-solid fa-chevron-left",
+      ariaLabel: "Previous page",
+    }),
+  );
+
+  if (firstShown > 1) pagination.append(createEllipsis());
+
+  for (let page = firstShown; page <= lastShown; page++) {
+    pagination.append(
+      createPageButton(page, page, { active: page === currentPage }),
+    );
+  }
+
+  if (lastShown < totalPages) pagination.append(createEllipsis());
+
+  pagination.append(
+    createPageButton("", currentPage + 1, {
+      disabled: currentPage === totalPages,
+      icon: "fa-solid fa-chevron-right",
+      ariaLabel: "Next page",
+    }),
+  );
+}
+
+export function renderFavorites() {
+  const favoritePosts = allPosts.filter((post) => isFavorite(post.id));
+
+  clearContainer(favoritesGrid);
+  noFavorites.classList.toggle("hidden", favoritePosts.length > 0);
+
+  favoritePosts.forEach((post) => {
+    favoritesGrid.append(createPostCard(post, findAuthorName(post.userId)));
   });
 }
 
@@ -246,7 +347,7 @@ export function handlePostCardClick(event) {
     return;
   }
 
-  const detailsButton = event.target.closest("button[data.id]");
+  const detailsButton = event.target.closest("button[data-id]");
   if (detailsButton) {
     showPostDetails(Number(detailsButton.dataset.id));
   }
@@ -254,6 +355,21 @@ export function handlePostCardClick(event) {
 
 export function initPostEvents() {
   grid.addEventListener("click", handlePostCardClick);
+  favoritesGrid.addEventListener("click", (event) => {
+    handlePostCardClick(event);
+    if (event.target.closest(".fav-btn")) {
+      renderFavorites();
+      applyFilters();
+    }
+  });
+
+  pagination.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-page]");
+    if (!button) return;
+
+    renderPosts(currentPosts, Number(button.dataset.page));
+    document.querySelector(".posts-feed");
+  });
 
   searchInput.addEventListener("input", applyFilters);
   authorSelect.addEventListener("change", applyFilters);
