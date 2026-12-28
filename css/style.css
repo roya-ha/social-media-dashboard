@@ -944,8 +944,8 @@ footer {
   }
 
   header {
-    top: 8px;
-    padding: 14px 14px 0;
+    top: 0;
+    padding: 14px;
   }
 
   .nav-container {
@@ -953,6 +953,8 @@ footer {
   }
 
   header nav {
+    display: flex;
+    justify-content: center;
     order: 3;
     width: 100%;
     overflow-x: auto;
@@ -974,6 +976,15 @@ footer {
 }
 
 @media (max-width: 600px) {
+  header nav {
+    padding: 6px;
+  }
+
+  .nav-btn {
+    font-size: 14px;
+    padding: 6px 18px;
+  }
+
   main {
     padding: var(--space-3) 12px 56px;
   }
@@ -1002,5 +1013,18 @@ footer {
   #post-detail,
   #profile-info {
     padding: var(--space-3);
+  }
+}
+
+@media (max-width: 440px) {
+  .nav-btn {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  header nav {
+    gap: 2px;
+    display: inline;
+    text-align: center;
   }
 }
